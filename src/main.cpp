@@ -103,7 +103,7 @@ struct {
 
 } radiopacket3; // servos + tlm general + other misc
 
-struct {
+struct __attribute__((packed)) {
   // camera
   int8_t cmdCamState = -1;
 
@@ -121,6 +121,9 @@ struct {
 
   // vehicle controls
   int8_t cmdVehControls = -1;
+
+  // transmission stuff
+  uint8_t cmdID;
 
 } commandPacket;
 
@@ -428,6 +431,8 @@ void readGCS(){
   if (Serial.available()) {
     char data = Serial.read();
 
+    commandPacket.cmdID++; // new button press
+
     switch(data)
     {
       /*---------------------------------------------------------------------------------- CAMERA --------------------------------------------------------------------------------------------------*/
@@ -534,6 +539,10 @@ void readGCS(){
       case 0xF4: // Land vehicle  
 
         commandPacket.cmdVehControls = 1;
+        break;
+      
+      default:
+        commandPacket.cmdID--;
         break;
 
     }
