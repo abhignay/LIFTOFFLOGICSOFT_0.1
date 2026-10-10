@@ -105,22 +105,22 @@ struct {
 
 struct {
   // camera
-  int8_t cmdCamState;
+  int8_t cmdCamState = -1;
 
   // motors
-  int8_t cmdMotorState;
+  int8_t cmdMotorState = -1;
 
   //calibrations
-  int8_t cmdCalibration;
+  int8_t cmdCalibration = -1;
   
   // test
-  int8_t cmdVehTest;
+  int8_t cmdVehTest = -1;
 
   // servo
   // int8_t cmdServoPos;
 
   // vehicle controls
-  int8_t cmdVehControls;
+  int8_t cmdVehControls = -1;
 
 } commandPacket;
 
@@ -376,8 +376,8 @@ void rxUpdate() {
 
 /* BUTTON HANDLING
 
-First two bits designate the type of system
-Last two bits designate the function
+First bit designates the type of system
+Last bit designates the function
 
 0x1 - Cameras
 0x1B - Camera ON
@@ -544,7 +544,7 @@ void readGCS(){
 void cmdUpdate(){
 
   // send packets
-  if (millis() - transmitMs >= 96){
+  if (millis() - transmitMs >= 55){
     transmitMs = millis();
 
     readGCS();
